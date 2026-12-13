@@ -12,7 +12,6 @@ There is no installer: download the one file for your computer.
 
 | Your computer | File to download |
 |---|---|
-| Windows | `corpus-chat-windows-amd64.exe` (or `-arm64.exe`) |
 | Mac with Apple Silicon | `corpus-chat-darwin-arm64` |
 | Mac with Intel chip | `corpus-chat-darwin-amd64` |
 | Linux | `corpus-chat-linux-amd64` |
@@ -21,17 +20,8 @@ You also need a SubQ API key from https://console.subq.ai.
 
 ## Run it
 
-### Windows
-
-1. Open PowerShell in the folder where you downloaded the file.
-2. Paste, replacing the key with yours:
-
-   ```powershell
-   $env:SUBQ_API_KEY="your key"
-   .\corpus-chat-windows-amd64.exe
-   ```
-
-If Windows shows a security warning, choose **More info → Run anyway**.
+> [!IMPORTANT]
+> **Always choose your folder on purpose.** If you do not specify a corpus/input folder — `--input`, `--corpus-dir`, or `--source-dir` — Corpus Chat defaults to the folder it is running/launched from (the current folder). Everything in that folder will be read, and sent to SubQ when you ask a question. If that's not the folder you meant, stop it and start again with `--input` pointing to the right folder.
 
 ### macOS
 
