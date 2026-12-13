@@ -1,0 +1,120 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f7f7f5;
+  --fg: #1c1c1a;
+  --muted: #6b6b66;
+  --card: #ffffff;
+  --user: #1c1c1a;
+  --user-fg: #ffffff;
+  --accent: #3b5bdb;
+  --border: #dcdcd6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141413;
+    --fg: #ecece8;
+    --muted: #a3a39c;
+    --card: #1e1e1c;
+    --user: #ecece8;
+    --user-fg: #141413;
+    --border: #34342f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 860px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h1 { font-size: 1.1rem; margin: 0; }
+#subtitle { margin: .15rem 0 0; color: var(--muted); font-size: .85rem; }
+
+button {
+  font: inherit;
+  padding: .5rem .9rem;
+  border-radius: .5rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+button:disabled { opacity: .5; cursor: default; }
+
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.msg {
+  max-width: 85%;
+  padding: .7rem .9rem;
+  border-radius: .75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  font-size: .95rem;
+}
+
+.msg.user { align-self: flex-end; background: var(--user); color: var(--user-fg); }
+.msg.assistant { align-self: flex-start; background: var(--card); border: 1px solid var(--border); }
+.msg.pending { color: var(--muted); font-style: italic; }
+
+.meta {
+  align-self: flex-start;
+  margin-top: -.5rem;
+  font-size: .72rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#error {
+  margin: 0 1.25rem .5rem;
+  padding: .6rem .8rem;
+  border: 1px solid #d64545;
+  border-radius: .5rem;
+  color: #d64545;
+  font-size: .9rem;
+}
+
+#composer {
+  display: flex;
+  gap: .75rem;
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+#input {
+  flex: 1;
+  resize: none;
+  font: inherit;
+  padding: .65rem .8rem;
+  border-radius: .5rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg);
+}
+
+#send { background: var(--accent); color: #fff; border-color: transparent; }

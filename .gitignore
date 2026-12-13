@@ -1,0 +1,5 @@
+# Local secrets and build output
+.env
+/bin/
+/dist/
+*.test

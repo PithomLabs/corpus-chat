@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corpus Assistant</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Corpus Assistant</h1>
+      <p id="subtitle">Ask anything about this corpus</p>
+    </div>
+    <button id="reset" type="button">Reset</button>
+  </header>
+  <main id="messages" aria-live="polite"></main>
+  <div id="error" role="alert" hidden></div>
+  <form id="composer">
+    <textarea id="input" rows="2" placeholder="Ask about this corpus..." required></textarea>
+    <button id="send" type="submit">Send</button>
+  </form>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+version: "3"
+
+# Taskfile-first workflow for github.com/PithomLabs/corpus-chat.
+# Local developer tool: no database, no deployment.
+
+vars:
+  CORPUS_DIR: '{{.CORPUS_DIR}}'
+  SOURCE_DIR: '{{.SOURCE_DIR}}'
+  INPUT: '{{.INPUT}}'
+
+tasks:
+  build:
+    desc: Build every package
+    cmds:
+      - go build ./...
+
+  vet:
+    desc: Static analysis
+    cmds:
+      - go vet ./...
+
+  fmt:
+    desc: Format check (fails on unformatted files)
+    cmds:
+      - test -z "$(gofmt -l .)"
+
+  test:
+    desc: Full test suite (no key required)
+    cmds:
+      - go test ./... -count=1
+
+  check:
+    desc: Format + vet + build + race tests
+    deps: [fmt, vet, build]
+    cmds:
+      - go test -race ./... -count=1
+
+  run:
+    desc: Run locally (INPUT=<path> auto-detects artifacts or folder; SOURCE_DIR forces a folder; CORPUS_DIR is auto-detected; SUBQ_API_KEY for chat)
+    cmds:
+      - go run ./cmd/app{{if .SOURCE_DIR}} --source-dir {{.SOURCE_DIR}}{{else if .CORPUS_DIR}} --corpus-dir {{.CORPUS_DIR}}{{else if .INPUT}} --input {{.INPUT}}{{end}}
+
+  release:cross:
+    desc: Cross-compile static binaries for macOS, Windows and Linux into dist/
+    cmds:
+      - mkdir -p dist
+      - CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -o dist/corpus-chat-darwin-arm64 ./cmd/app
+      - CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -o dist/corpus-chat-darwin-amd64 ./cmd/app
+      - CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o dist/corpus-chat-windows-amd64.exe ./cmd/app
+      - CGO_ENABLED=0 GOOS=windows GOARCH=arm64 go build -o dist/corpus-chat-windows-arm64.exe ./cmd/app
+      - CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dist/corpus-chat-linux-amd64 ./cmd/app
+      - ls -l dist
