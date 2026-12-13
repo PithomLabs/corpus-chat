@@ -16,8 +16,11 @@ import (
 	"strings"
 )
 
-// DefaultMaxFileBytes caps one included file.
-const DefaultMaxFileBytes = 2 << 20
+// DefaultMaxFileBytes caps one included file. 5 MiB admits larger
+// single-file exports while still excluding oversized dumps (now
+// visibly, via startup refusal/warnings); the total-corpus budget
+// (DefaultBudget) remains the binding limit on what can be served.
+const DefaultMaxFileBytes = 5 << 20
 
 // DefaultBudget is the documented Savant budget.
 func DefaultBudget() Budget {

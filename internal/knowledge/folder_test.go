@@ -103,6 +103,45 @@ func TestBuildFolder(t *testing.T) {
 	}
 }
 
+func TestBuildFolderDefaultCapAdmitsLargeFile(t *testing.T) {
+	// Default cap is 5 MiB: a 3 MiB file (over the old 2 MiB cap) must be
+	// ingested, and a 6 MiB file excluded with the cap named in its reason.
+	dir := t.TempDir()
+	write := func(name string, size int) {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(strings.Repeat("x", size)), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("mid.txt", 3<<20)
+	write("big.txt", 6<<20)
+	c, err := Build(dir, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	paths := map[string]bool{}
+	for _, r := range c.Records.Records {
+		paths[r.Path] = true
+	}
+	if !paths["mid.txt"] {
+		t.Errorf("3 MiB file not ingested under default cap: %+v", c.Records.Excluded)
+	}
+	if paths["big.txt"] {
+		t.Error("6 MiB file ingested over the default cap")
+	}
+	found := false
+	for _, e := range c.Records.Excluded {
+		if e.Path == "big.txt" && e.Reason == "file exceeds 5242880-byte cap" {
+			found = true
+		}
+	}
+	if !found {
+		t.Errorf("big.txt exclusion reason not recorded: %+v", c.Records.Excluded)
+	}
+	if err := c.EmptyError(); err != nil {
+		t.Errorf("corpus with an ingested file refused as empty: %v", err)
+	}
+}
+
 func TestSecretShapedNames(t *testing.T) {
 	hostile := []string{
 		".env", ".ENV", ".env.local", "prod.env", "credentials.json",

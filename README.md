@@ -56,7 +56,7 @@ It starts with the folder you launched it from. To choose another folder, add `-
 ## What it does
 
 - Reads the text files in your folder: documents, notes, code, logs, CSV and similar.
-- Skips pictures, PDFs, Word/Excel files, programs and anything that looks like a password or key.
+- Skips pictures, PDFs, Word/Excel files, programs, files over 5 MB, and anything that looks like a password or key.
 - Sends the whole folder as context, so answers can connect details from different files.
 - Keeps nothing after you close it: the conversation lives only in your browser tab.
 
