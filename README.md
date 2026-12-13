@@ -83,6 +83,7 @@ It comes from https://github.com/Dicklesworthstone/your-source-to-prompt.html an
 |---|---|
 | `SUBQ_API_KEY is not configured` | Set the key again in the same window, then restart the program |
 | `does not fit the SubQ context window` | Use a smaller folder, or trim it with the helper page |
+| `no files were ingested` | Every file was excluded — the message lists why (see the startup log for exclusions too). Point `--input` at text files under the per-file cap, or split large files |
 | `rate_limited` | Wait a few seconds and try again |
 | Security warning on Windows or macOS | Allow the app (see above) |
 

@@ -90,7 +90,7 @@ func TestReplyBuildsCompleteCorpusRequest(t *testing.T) {
 		t.Fatalf("messages = %d", len(req.Messages))
 	}
 	system := req.Messages[0].Content
-	for _, want := range []string{"PACK-CONTENT", "abc123", "sha256:pack", "advisory"} {
+	for _, want := range []string{"PACK-CONTENT", "abc123", "sha256:pack", "advisory", "<<<SOURCE>>>", "pack header is not a source"} {
 		if !strings.Contains(system, want) {
 			t.Fatalf("system prompt missing %q", want)
 		}

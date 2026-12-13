@@ -55,6 +55,10 @@ func main() {
 		slog.Error("open corpus", "input", path, "error", err)
 		os.Exit(1)
 	}
+	if eerr := corpus.EmptyError(); eerr != nil {
+		fmt.Fprintf(os.Stderr, "corpus-chat: refusing to start: no files were ingested from %s.\n\n%s\nPoint --input at a folder containing text files, or split large files so each one fits the per-file cap.\n", corpus.Dir, eerr)
+		os.Exit(2)
+	}
 	if berr := corpus.BudgetError(); berr != nil {
 		fmt.Fprintf(os.Stderr, "corpus-chat: refusing to start: the corpus at %s does not fit the SubQ context window.\n\n%s\n", corpus.Dir, berr)
 		fmt.Fprintln(os.Stderr, "Nothing was truncated. Point --input at a smaller folder (for example one subdirectory),")
@@ -63,9 +67,12 @@ func main() {
 	}
 	slog.Info("corpus ready", "mode", mode, "dir", corpus.Dir,
 		"files", corpus.Report.Files, "bytes", corpus.Report.Bytes,
-		"estimate_tokens", corpus.Report.Estimate.Tokens,
+		"estimate_tokens", corpus.Report.Estimate.Tokens, "excluded", len(corpus.Records.Excluded),
 		"corpus_digest", corpus.Manifest.CorpusDigest,
 		"source_commit", corpus.Manifest.FrameworkCommit)
+	if len(corpus.Records.Excluded) > 0 {
+		slog.Warn("corpus exclusions", "summary", knowledge.ExclusionSummary(corpus.Records.Excluded))
+	}
 	svc := &chat.Service{
 		Corpus:             corpus,
 		MaxPromptTokens:    corpus.Report.Budget.MaxPromptTokens,
